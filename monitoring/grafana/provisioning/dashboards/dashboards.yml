@@ -1,0 +1,11 @@
+apiVersion: 1
+
+providers:
+  - name: GridGain Utility Dashboards
+    orgId: 1
+    folder: GridGain
+    type: file
+    disableDeletion: false
+    editable: true
+    options:
+      path: /var/lib/grafana/dashboards

@@ -1,0 +1,67 @@
+startDelaySeconds: 10
+lowercaseOutputName: true
+lowercaseOutputLabelNames: true
+excludeJvmMetrics: true
+includeObjectNames:
+  - "org.example.gridgainutility:type=GridGainClientMetrics,*"
+rules:
+  - pattern: 'org.example.gridgainutility<[^>]*environment=([^,>]+)[^>]*><>Connected: .*'
+    name: gridgain_client_connected
+    type: GAUGE
+    labels:
+      environment: "$1"
+  - pattern: 'org.example.gridgainutility<[^>]*environment=([^,>]+)[^>]*><>TopologyVersion: .*'
+    name: gridgain_client_topology_version
+    type: GAUGE
+    labels:
+      environment: "$1"
+  - pattern: 'org.example.gridgainutility<[^>]*environment=([^,>]+)[^>]*><>ServerNodes: .*'
+    name: gridgain_client_server_nodes
+    type: GAUGE
+    labels:
+      environment: "$1"
+  - pattern: 'org.example.gridgainutility<[^>]*environment=([^,>]+)[^>]*><>ClientNodes: .*'
+    name: gridgain_client_client_nodes
+    type: GAUGE
+    labels:
+      environment: "$1"
+  - pattern: 'org.example.gridgainutility<[^>]*environment=([^,>]+)[^>]*><>TotalNodes: .*'
+    name: gridgain_client_total_nodes
+    type: GAUGE
+    labels:
+      environment: "$1"
+  - pattern: 'org.example.gridgainutility<[^>]*environment=([^,>]+)[^>]*><>CurrentCpuLoad: .*'
+    name: gridgain_client_current_cpu_load
+    type: GAUGE
+    labels:
+      environment: "$1"
+  - pattern: 'org.example.gridgainutility<[^>]*environment=([^,>]+)[^>]*><>HeapMemoryUsed: .*'
+    name: gridgain_client_heap_memory_used_bytes
+    type: GAUGE
+    labels:
+      environment: "$1"
+  - pattern: 'org.example.gridgainutility<[^>]*environment=([^,>]+)[^>]*><>HeapMemoryTotal: .*'
+    name: gridgain_client_heap_memory_total_bytes
+    type: GAUGE
+    labels:
+      environment: "$1"
+  - pattern: 'org.example.gridgainutility<[^>]*environment=([^,>]+)[^>]*><>CurrentActiveJobs: .*'
+    name: gridgain_client_current_active_jobs
+    type: GAUGE
+    labels:
+      environment: "$1"
+  - pattern: 'org.example.gridgainutility<[^>]*environment=([^,>]+)[^>]*><>CurrentThreadCount: .*'
+    name: gridgain_client_current_thread_count
+    type: GAUGE
+    labels:
+      environment: "$1"
+  - pattern: 'org.example.gridgainutility<[^>]*environment=([^,>]+)[^>]*><>SentBytesCount: .*'
+    name: gridgain_client_sent_bytes_count
+    type: COUNTER
+    labels:
+      environment: "$1"
+  - pattern: 'org.example.gridgainutility<[^>]*environment=([^,>]+)[^>]*><>ReceivedBytesCount: .*'
+    name: gridgain_client_received_bytes_count
+    type: COUNTER
+    labels:
+      environment: "$1"
